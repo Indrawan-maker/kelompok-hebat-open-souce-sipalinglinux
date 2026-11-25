@@ -1,4 +1,4 @@
-# OpenAgent-SDLC 🚀
+﻿# OpenAgent-SDLC ðŸš€
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
@@ -10,7 +10,7 @@
 
 ---
 
-## 🎯 Latar Belakang Masalah
+## ðŸŽ¯ Latar Belakang Masalah
 
 Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3 kendala utama:
 1. **Pemborosan Token (*Context Bloat & Over-Engineering*)**: Agen AI cenderung membaca seluruh berkas sekaligus dan menghasilkan ratusan baris kode spekulatif yang tidak diminta.
@@ -21,16 +21,16 @@ Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3
 
 ---
 
-## ✨ Fitur Unggulan
+## âœ¨ Fitur Unggulan
 
-- **🔋 Core Penghemat Token (`karpathy-ponytail-token-saver`)**: Menerapkan *No Silent Assumptions*, *Simplicity First*, *Surgical Changes*, dan *7-Step YAGNI Decision Ladder* tanpa mengorbankan *Safety Floor* keamanan.
-- **🔄 8 Modul Multi-Agent SDLC Lengkap (`sdlc-01` s.d. `sdlc-08`)**: SOP terstandar dari tahap *Planning*, *Requirement Analysis*, *System Design*, *Development*, *Testing*, *Attack & Secure (OWASP Red/Blue Team)*, *Deploy*, hingga *Maintenance*.
-- **🛡️ 5 Modul Spesialis Keamanan, TDD, UI/UX, & Perangkat Spek Rendah**: Mencakup *Defensive Code Security*, *OWASP ASVS*, *Matt Pocock TDD Review*, *Impeccable UI/UX*, serta optimasi web untuk perangkat spesifikasi rendah (*Low-Spec Hardware*).
-- **🛠️ Aplikasi CLI `skillctl.py` (100% Python Standard Library)**: Mengelola katalog skill (`list`, `search`, `info`), memasang skill otomatis ke proyek mana pun (`install`), memvalidasi YAML frontmatter (`validate`), dan mengaudit persentase penghematan token (`audit-token`).
+- **ðŸ”‹ Core Penghemat Token (`karpathy-ponytail-token-saver`)**: Menerapkan *No Silent Assumptions*, *Simplicity First*, *Surgical Changes*, dan *7-Step YAGNI Decision Ladder* tanpa mengorbankan *Safety Floor* keamanan.
+- **ðŸ”„ 8 Modul Multi-Agent SDLC Lengkap (`sdlc-01` s.d. `sdlc-08`)**: SOP terstandar dari tahap *Planning*, *Requirement Analysis*, *System Design*, *Development*, *Testing*, *Attack & Secure (OWASP Red/Blue Team)*, *Deploy*, hingga *Maintenance*.
+- **ðŸ›¡ï¸ 5 Modul Spesialis Keamanan, TDD, UI/UX, & Perangkat Spek Rendah**: Mencakup *Defensive Code Security*, *OWASP ASVS*, *Matt Pocock TDD Review*, *Impeccable UI/UX*, serta optimasi web untuk perangkat spesifikasi rendah (*Low-Spec Hardware*).
+- **ðŸ› ï¸ Aplikasi CLI `skillctl.py` (100% Python Standard Library)**: Mengelola katalog skill (`list`, `search`, `info`), memasang skill otomatis ke proyek mana pun (`install`), memvalidasi YAML frontmatter (`validate`), dan mengaudit persentase penghematan token (`audit-token`).
 
 ---
 
-## 📦 Katalog 14 Modul Skill AI
+## ðŸ“¦ Katalog 14 Modul Skill AI
 
 | Kategori | Nama Modul Skill | Fokus Utama |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3
 | **SDLC Phase 6** | `sdlc-06-attack-and-secure` | Audit keamanan *Red Team / Blue Team* berbasis OWASP API Top 10. |
 | **SDLC Phase 7** | `sdlc-07-deploy` | Isolasi environment (`.venv`/`uv`), kontainerisasi, & health check. |
 | **SDLC Phase 8** | `sdlc-08-maintenance` | *Root Cause Analysis (RCA)*, perbaikan bug presisi, & keamanan data. |
-| **Security & OWASP** | `condom-code-security` | Pengerasan keamanan hasil kode AI dari celah injeksi & kebocoran. |
+| **Security & OWASP** | `defensive-code-security` | Pengerasan keamanan hasil kode AI dari celah injeksi & kebocoran. |
 | **Security & OWASP** | `owasp-asvs-srs-web` | Standar verifikasi keamanan aplikasi web berbasis OWASP ASVS. |
 | **Specialist** | `mattpocock-tdd-review` | Pola pengembangan berbasis pengujian (TDD) & ketepatan tipe data. |
 | **Specialist** | `impeccable-ui-ux` | Panduan antarmuka web modern, aksesibel, dan responsif. |
@@ -51,7 +51,7 @@ Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3
 
 ---
 
-## ⚙️ Prasyarat Sistem (*System Prerequisites*)
+## âš™ï¸ Prasyarat Sistem (*System Prerequisites*)
 
 - **Sistem Operasi**: Linux (Ubuntu / Debian / Linux Mint / BlankOn), macOS, atau Windows 10/11.
 - **Runtime**: `Python 3.10` atau lebih baru (tidak memerlukan `pip install` pustaka pihak ketiga).
@@ -59,7 +59,7 @@ Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3
 
 ---
 
-## 🚀 Panduan Instalasi & Penggunaan (*Step-by-Step*)
+## ðŸš€ Panduan Instalasi & Penggunaan (*Step-by-Step*)
 
 ### 1. Clone Repositori
 ```bash
@@ -96,20 +96,21 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## 🤝 Panduan Kontribusi
+## ðŸ¤ Panduan Kontribusi
 
 Kontribusi dari rekan mahasiswa dan komunitas FOSS sangat terbuka! Silakan baca panduan pengajuan *Issue*, standar pembuatan berkas `SKILL.md` baru, konvensi *Conventional Commits*, dan alur *Pull Request* pada berkas **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 ---
 
-## 📜 Lisensi
+## ðŸ“œ Lisensi
 
 Proyek ini didistribusikan secara bebas dan terbuka di bawah lisensi **[MIT License](./LICENSE)**.
 
 ---
 
-## 👥 Kredit Tim Pengembang (Kelas SI52 — Mata Kuliah Open Source `MKIPS030524`)
+## ðŸ‘¥ Kredit Tim Pengembang (Kelas SI52 â€” Mata Kuliah Open Source `MKIPS030524`)
 
-1. **Hizbullah Abdul Karim** (`2441919003`) — *Project Lead & Core Developer*
-2. **Muhammad Indrawan Ismail** (`2441919026`) — *System Analyst & Repository Administrator*
-3. **Hafizh Ashshahabah Nashiir** (`2441919052`) — *Technical Writer & QA Documentation*
+1. **Hizbullah Abdul Karim** (`2441919003`) â€” *Project Lead & Core Developer*
+2. **Muhammad Indrawan Ismail** (`2441919026`) â€” *System Analyst & Repository Administrator*
+3. **Hafizh Ashshahabah Nashiir** (`2441919052`) â€” *Technical Writer & QA Documentation*
+
