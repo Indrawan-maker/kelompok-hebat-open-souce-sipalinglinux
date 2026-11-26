@@ -1,4 +1,4 @@
-﻿# OpenAgent-SDLC ðŸš€
+# OpenAgent-SDLC 🚀
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
@@ -6,11 +6,11 @@
 ![Modules: 14 AI Skills](https://img.shields.io/badge/AI%20Skills-14%20Modules-purple.svg)
 ![Course: Open Source MKIPS030524](https://img.shields.io/badge/SI52-Open%20Source%20FOSS-orange.svg)
 
-**OpenAgent-SDLC** adalah *toolkit* terbuka (*Free and Open Source Software*) berisi **14 modul standar `SKILL.md`** dan **aplikasi baris perintah (`skillctl.py`) tanpa dependensi eksternal** untuk mengarahkan *AI Coding Agents* (Antigravity, Claude Code, Cursor, Gemini CLI, OpenCode) di seluruh fase **System Development Life Cycle (SDLC)** secara aman dan **hemat kuota token hingga >80%**.
+**OpenAgent-SDLC** adalah *toolkit* terbuka (*Free and Open Source Software*) berisi **14 modul standar `SKILL.md`** dan **aplikasi baris perintah (`skillctl.py`) tanpa dependensi eksternal** untuk mengarahkan *AI Coding Agents* (Antigravity, Claude Code, Cursor, Gemini CLI, OpenCode) di seluruh fase **System Development Life Cycle (SDLC)** secara aman dan **hemat kuota token hingga 93,01%**.
 
 ---
 
-## ðŸŽ¯ Latar Belakang Masalah
+## 🎯 Latar Belakang Masalah
 
 Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3 kendala utama:
 1. **Pemborosan Token (*Context Bloat & Over-Engineering*)**: Agen AI cenderung membaca seluruh berkas sekaligus dan menghasilkan ratusan baris kode spekulatif yang tidak diminta.
@@ -21,16 +21,16 @@ Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3
 
 ---
 
-## âœ¨ Fitur Unggulan
+## ✨ Fitur Unggulan
 
-- **ðŸ”‹ Core Penghemat Token (`karpathy-ponytail-token-saver`)**: Menerapkan *No Silent Assumptions*, *Simplicity First*, *Surgical Changes*, dan *7-Step YAGNI Decision Ladder* tanpa mengorbankan *Safety Floor* keamanan.
-- **ðŸ”„ 8 Modul Multi-Agent SDLC Lengkap (`sdlc-01` s.d. `sdlc-08`)**: SOP terstandar dari tahap *Planning*, *Requirement Analysis*, *System Design*, *Development*, *Testing*, *Attack & Secure (OWASP Red/Blue Team)*, *Deploy*, hingga *Maintenance*.
-- **ðŸ›¡ï¸ 5 Modul Spesialis Keamanan, TDD, UI/UX, & Perangkat Spek Rendah**: Mencakup *Defensive Code Security*, *OWASP ASVS*, *Matt Pocock TDD Review*, *Impeccable UI/UX*, serta optimasi web untuk perangkat spesifikasi rendah (*Low-Spec Hardware*).
-- **ðŸ› ï¸ Aplikasi CLI `skillctl.py` (100% Python Standard Library)**: Mengelola katalog skill (`list`, `search`, `info`), memasang skill otomatis ke proyek mana pun (`install`), memvalidasi YAML frontmatter (`validate`), dan mengaudit persentase penghematan token (`audit-token`).
+- **🔋 Core Penghemat Token (`karpathy-ponytail-token-saver`)**: Menerapkan *No Silent Assumptions*, *Simplicity First*, *Surgical Changes*, dan *7-Step YAGNI Decision Ladder* tanpa mengorbankan *Safety Floor* keamanan.
+- **🔄 8 Modul Multi-Agent SDLC Lengkap (`sdlc-01` s.d. `sdlc-08`)**: SOP terstandar dari tahap *Planning*, *Requirement Analysis*, *System Design*, *Development*, *Testing*, *Attack & Secure (OWASP Red/Blue Team)*, *Deploy*, hingga *Maintenance*.
+- **🛡️ 5 Modul Spesialis Keamanan, TDD, UI/UX, & Perangkat Spek Rendah**: Mencakup *Defensive Code Security*, *OWASP ASVS*, *Matt Pocock TDD Review*, *Impeccable UI/UX*, serta optimasi web untuk perangkat spesifikasi rendah (*Low-Spec Hardware*).
+- **🛠️ Aplikasi CLI `skillctl.py` (100% Python Standard Library)**: Mengelola katalog skill (`list`, `search`, `info`), memasang skill otomatis ke proyek mana pun (`install`), memvalidasi YAML frontmatter (`validate`), dan mengaudit persentase penghematan token (`audit-token`).
 
 ---
 
-## ðŸ“¦ Katalog 14 Modul Skill AI
+## 📦 Katalog 14 Modul Skill AI
 
 | Kategori | Nama Modul Skill | Fokus Utama |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3
 
 ---
 
-## âš™ï¸ Prasyarat Sistem (*System Prerequisites*)
+## ⚙️ Prasyarat Sistem (*System Prerequisites*)
 
 - **Sistem Operasi**: Linux (Ubuntu / Debian / Linux Mint / BlankOn), macOS, atau Windows 10/11.
 - **Runtime**: `Python 3.10` atau lebih baru (tidak memerlukan `pip install` pustaka pihak ketiga).
@@ -59,7 +59,7 @@ Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3
 
 ---
 
-## ðŸš€ Panduan Instalasi & Penggunaan (*Step-by-Step*)
+## 🚀 Panduan Instalasi & Penggunaan (*Step-by-Step*)
 
 ### 1. Clone Repositori
 ```bash
@@ -96,21 +96,28 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## ðŸ¤ Panduan Kontribusi
+## 🤝 Panduan Kontribusi
 
 Kontribusi dari rekan mahasiswa dan komunitas FOSS sangat terbuka! Silakan baca panduan pengajuan *Issue*, standar pembuatan berkas `SKILL.md` baru, konvensi *Conventional Commits*, dan alur *Pull Request* pada berkas **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 ---
 
-## ðŸ“œ Lisensi
+## 🙏 Upstream Attribution & Credits
+
+Proyek ini merupakan karya turunan, adaptasi, dan lokalisasi ke Bahasa Indonesia serta siklus SDLC Sistem Informasi yang terinspirasi dan menghormati lisensi **MIT** dari repositori *open-source* berikut:
+- [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) — Prinsip *Think Before Coding*, *Simplicity First*, & *Surgical Changes* (MIT License).
+- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — Prinsip *YAGNI Decision Ladder* & penghematan konteks (MIT License).
+
+---
+
+## 📜 Lisensi
 
 Proyek ini didistribusikan secara bebas dan terbuka di bawah lisensi **[MIT License](./LICENSE)**.
 
 ---
 
-## ðŸ‘¥ Kredit Tim Pengembang (Kelas SI52 â€” Mata Kuliah Open Source `MKIPS030524`)
+## 👥 Kredit Tim Pengembang (Kelas SI52 — Mata Kuliah Open Source `MKIPS030524`)
 
-1. **Hizbullah Abdul Karim** (`2441919003`) â€” *Project Lead & Core Developer*
-2. **Muhammad Indrawan Ismail** (`2441919026`) â€” *System Analyst & Repository Administrator*
-3. **Hafizh Ashshahabah Nashiir** (`2441919052`) â€” *Technical Writer & QA Documentation*
-
+1. **Hizbullah Abdul Karim** (`2441919003`) — *Project Lead & Core Developer*
+2. **Muhammad Indrawan Ismail** (`2441919026`) — *System Analyst & Repository Administrator*
+3. **Hafizh Ashshahabah Nashiir** (`2441919052`) — *Technical Writer & QA Documentation*
