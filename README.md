@@ -1,122 +1,98 @@
-# OpenAgent-SDLC 🚀
+# OpenAgent-SDLC v2.0 🚀
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
-![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
+![Python: 3.10+ / Bash](https://img.shields.io/badge/Runtime-Python%203.10%2B%20%7C%20Pure%20Bash-blue.svg)
 ![Dependencies: Zero](https://img.shields.io/badge/Dependencies-Zero%20External-brightgreen.svg)
-![Modules: 14 AI Skills](https://img.shields.io/badge/AI%20Skills-14%20Modules-purple.svg)
-![Course: Open Source MKIPS030524](https://img.shields.io/badge/SI52-Open%20Source%20FOSS-orange.svg)
+![Modules: 19 AI Skills](https://img.shields.io/badge/AI%20Skills-19%20Modules-purple.svg)
+![Security: Malware & Prompt-Injection Scanned](https://img.shields.io/badge/Security-20%2F20%20Clean-success.svg)
 
-**OpenAgent-SDLC** adalah *toolkit* terbuka (*Free and Open Source Software*) berisi **14 modul standar `SKILL.md`** dan **aplikasi baris perintah (`skillctl.py`) tanpa dependensi eksternal** untuk mengarahkan *AI Coding Agents* (Antigravity, Claude Code, Cursor, Gemini CLI, OpenCode) di seluruh fase **System Development Life Cycle (SDLC)** secara aman dan **hemat kuota token hingga 93,01%**.
-
----
-
-## 🎯 Latar Belakang Masalah
-
-Pengembang dan mahasiswa yang memanfaatkan asisten koding AI sering menghadapi 3 kendala utama:
-1. **Pemborosan Token (*Context Bloat & Over-Engineering*)**: Agen AI cenderung membaca seluruh berkas sekaligus dan menghasilkan ratusan baris kode spekulatif yang tidak diminta.
-2. **Inkonsistensi Kualitas & Celah Keamanan**: Prompt tidak terstruktur sering melewatkan validasi batas bisnis (*edge cases*), integritas transaksi database, serta perlindungan standar **OWASP**.
-3. **Sulit Dipakai Ulang Lintas Proyek**: Instruksi kualitas harus ditulis ulang secara manual setiap berganti repositori.
-
-**OpenAgent-SDLC** menyelesaikan masalah ini melalui arsitektur **Progressive Disclosure** (hanya memuat indeks ringkas saat sesi dimulai dan membaca modul penuh sesuai kebutuhan) serta menggabungkan filosofi *open-source* **Andrej Karpathy (`andrej-karpathy-skills`)** dan **Ponytail YAGNI Decision Ladder (`DietrichGebert/ponytail`)**.
+**OpenAgent-SDLC v2.0** adalah *toolkit* terbuka (*Free and Open Source Software*, Lisensi **MIT**) berisi **19 modul `SKILL.md` terverifikasi**, **CLI Python tanpa dependensi (`skillctl.py`)**, serta **skrip Linux murni tanpa Python (`skillctl.sh`)** untuk membuat *AI Coding & Productivity Agents* (termasuk akun AI gratis) **hemat kuota token 91,96%**, **anti-pikun (*Hot/Cold Local Memory*)**, dan **bebas *supply-chain malware* / *prompt injection***.
 
 ---
 
-## ✨ Fitur Unggulan
+## ✨ Fitur Utama v2.0
 
-- **🔋 Core Penghemat Token (`karpathy-ponytail-token-saver`)**: Menerapkan *No Silent Assumptions*, *Simplicity First*, *Surgical Changes*, dan *7-Step YAGNI Decision Ladder* tanpa mengorbankan *Safety Floor* keamanan.
-- **🔄 8 Modul Multi-Agent SDLC Lengkap (`sdlc-01` s.d. `sdlc-08`)**: SOP terstandar dari tahap *Planning*, *Requirement Analysis*, *System Design*, *Development*, *Testing*, *Attack & Secure (OWASP Red/Blue Team)*, *Deploy*, hingga *Maintenance*.
-- **🛡️ 5 Modul Spesialis Keamanan, TDD, UI/UX, & Perangkat Spek Rendah**: Mencakup *Defensive Code Security*, *OWASP ASVS*, *Matt Pocock TDD Review*, *Impeccable UI/UX*, serta optimasi web untuk perangkat spesifikasi rendah (*Low-Spec Hardware*).
-- **🛠️ Aplikasi CLI `skillctl.py` (100% Python Standard Library)**: Mengelola katalog skill (`list`, `search`, `info`), memasang skill otomatis ke proyek mana pun (`install`), memvalidasi YAML frontmatter (`validate`), dan mengaudit persentase penghematan token (`audit-token`).
+1. **🔋 Core Foundation Otomatis Tertanam (`--profile core`):**
+   - Setiap profil otomatis menyertakan **`karpathy-ponytail-token-saver`** (penghematan token & *YAGNI*) dan **`core-memory-gatekeeper`** (memori lokal `MEMORY_NOW.md` $\le 60$ baris + baca `tail`/rentang baris untuk mencegah *Context Rot* / AI pikun dan ledakan token $O(N^2)$ pada akun AI gratis).
+2. **🎯 4 Profil Pilihan Sesuai Kebutuhan Pengguna:**
+   - `--profile core`: Fondasi hemat token & anti-pikun (2 modul).
+   - `--profile dev`: Pengembangan Software, Web, 8 Fase SDLC, OWASP Security, TDD, UI/UX, & Low-Spec (15 modul).
+   - `--profile research`: Riset tren hemat token, sintesis literatur, & penulisan penelitian/skripsi IMRaD (4 modul).
+   - `--profile creative`: Produksi kreasi video (*EDL & deterministic FFmpeg*) & penulisan naskah cerita/skrip (4 modul).
+   - `--profile all`: Seluruh 19 modul sekaligus.
+3. **🔌 Multi-Agent & Web AI Adapters (`--agent`):**
+   - `opencode` / `antigravity` (`.agents/skills/` + `AGENTS.md`)
+   - `hermes` (`.hermes/skills/` + `AGENTS.md`)
+   - `claude` (`.claude/skills/` + `CLAUDE.md`)
+   - `cursor` (`.cursor/rules/*.mdc`)
+   - `web` (`WEB_SYSTEM_PROMPT.md` siap *copy-paste* ke ChatGPT / Claude Web / Gemini Web / NotebookLM)
+   - `9router` (`9router-system-prompt.json` format JSON siap tembak ke API router)
+4. **🐧 Zero-Python Linux Script (`skillctl.sh`):** Jalankan langsung di Linux/macOS/Git Bash tanpa memerlukan Python terpasang.
+5. **🛡️ Supply-Chain Security Scanner (`security-scan`):** Memindai seluruh berkas `SKILL.md` dari *prompt injection*, karakter Unicode tak terlihat (*zero-width*), *remote dropper* (`curl | sh`), kebocoran kredensial, dan perintah destruktif. Audit lengkap lisensi SPDX & komunitas tersedia pada **[UPSTREAM_AUDIT.md](./UPSTREAM_AUDIT.md)**.
 
 ---
 
-## 📦 Katalog 14 Modul Skill AI
+## 📦 Katalog 19 Modul Skill AI
 
 | Kategori | Nama Modul Skill | Fokus Utama |
-| --- | --- | --- |
-| **Core Token-Saver** | `karpathy-ponytail-token-saver` | Penghematan token, perubahan kode presisi, & tangga keputusan YAGNI. |
-| **SDLC Phase 1** | `sdlc-01-planning` | Penentuan ruang lingkup, pemilihan stack FOSS, & milestone atomik. |
-| **SDLC Phase 2** | `sdlc-02-requirement-analysis` | Audit PRD/SRS, deteksi ambiguitas, & matriks kriteria penerimaan. |
-| **SDLC Phase 3** | `sdlc-03-design` | Pemodelan database relasional 3NF, kontrak API, & transaksi ACID. |
-| **SDLC Phase 4** | `sdlc-04-development` | Implementasi modular bersih & *defensive programming*. |
-| **SDLC Phase 5** | `sdlc-05-testing` | Pengujian otomatis positif/negatif (Pytest, Postman/Bruno). |
-| **SDLC Phase 6** | `sdlc-06-attack-and-secure` | Audit keamanan *Red Team / Blue Team* berbasis OWASP API Top 10. |
-| **SDLC Phase 7** | `sdlc-07-deploy` | Isolasi environment (`.venv`/`uv`), kontainerisasi, & health check. |
-| **SDLC Phase 8** | `sdlc-08-maintenance` | *Root Cause Analysis (RCA)*, perbaikan bug presisi, & keamanan data. |
-| **Security & OWASP** | `defensive-code-security` | Pengerasan keamanan hasil kode AI dari celah injeksi & kebocoran. |
-| **Security & OWASP** | `owasp-asvs-srs-web` | Standar verifikasi keamanan aplikasi web berbasis OWASP ASVS. |
-| **Specialist** | `mattpocock-tdd-review` | Pola pengembangan berbasis pengujian (TDD) & ketepatan tipe data. |
-| **Specialist** | `impeccable-ui-ux` | Panduan antarmuka web modern, aksesibel, dan responsif. |
-| **Specialist** | `rust-math-lowspec-web` | Rekayasa aplikasi web super ringan untuk server/laptop spesifikasi rendah. |
+| :--- | :--- | :--- |
+| **Core Foundation** | `karpathy-ponytail-token-saver` | Penghematan token, perubahan kode presisi, & tangga keputusan YAGNI. |
+| **Core Foundation** | `core-memory-gatekeeper` | Memori lokal `MEMORY_NOW.md` ($\le 60$ baris), baca `tail`/line-range, & penjaga limit AI gratis. |
+| **Dev: SDLC (1–8)** | `sdlc-01-planning` s.d. `sdlc-08-maintenance` | SOP lengkap Planning, SRS, Desain 3NF, Coding, Testing, OWASP, Deploy, & Maintenance. |
+| **Dev: Security** | `defensive-code-security`, `owasp-asvs-srs-web` | Pengerasan keamanan kode & verifikasi keamanan web berbasis OWASP ASVS. |
+| **Dev: Specialist** | `mattpocock-tdd-review`, `impeccable-ui-ux`, `rust-math-lowspec-web` | TDD, antarmuka web aksesibel, & optimasi perangkat spek rendah. |
+| **Research** | `research-trend-synthesis` | Riset tren & literatur hemat token dengan verifikasi sumber anti-halusinasi. |
+| **Research** | `academic-paper-writer` | Penulisan makalah/proposal penelitian IMRaD, etika sitasi, & audit mandiri. |
+| **Creative** | `creative-video-editor` | Pacing, hook 3 detik, EDL, normalisasi `-14 LUFS`, & resep FFmpeg deterministik. |
+| **Creative** | `creative-scriptwriter` | Storytelling 3 babak, naskah visual/audio YouTube, reels, & film pendek. |
 
 ---
 
-## ⚙️ Prasyarat Sistem (*System Prerequisites*)
+## 🚀 Panduan Cepat Penggunaan
 
-- **Sistem Operasi**: Linux (Ubuntu / Debian / Linux Mint / BlankOn), macOS, atau Windows 10/11.
-- **Runtime**: `Python 3.10` atau lebih baru (tidak memerlukan `pip install` pustaka pihak ketiga).
-- **Version Control**: `Git 2.x`.
-
----
-
-## 🚀 Panduan Instalasi & Penggunaan (*Step-by-Step*)
-
-### 1. Clone Repositori
+### A. Menggunakan Python (`skillctl.py` — Lintas OS)
 ```bash
-git clone https://github.com/Indrawan-maker/kelompok-hebat-open-souce-sipalinglinux.git
-cd kelompok-hebat-open-souce-sipalinglinux
-```
-
-### 2. Lihat Katalog & Cari Modul Skill
-```bash
+# Lihat daftar profil & seluruh 19 modul
+python3 skillctl.py profiles
 python3 skillctl.py list
-python3 skillctl.py search security
-python3 skillctl.py info karpathy-ponytail-token-saver
-```
 
-### 3. Validasi Integritas Modul & Audit Penghematan Token
-```bash
+# Validasi format, audit keamanan malware, & benchmark hemat token
 python3 skillctl.py validate
+python3 skillctl.py security-scan
 python3 skillctl.py audit-token
-```
 
-### 4. Pasang Modul Skill ke Proyek Anda
-```bash
-# Memasang skill tertentu sekaligus men-generate indeks AGENTS.md
-python3 skillctl.py install karpathy-ponytail-token-saver sdlc-04-development --target /path/ke/proyek-anda --agents-md
+# Pasang profil sesuai kebutuhan (+ buat MEMORY_NOW.md otomatis)
+python3 skillctl.py install --profile dev --agent opencode --target /path/proyek --agents-md --init-memory
+python3 skillctl.py install --profile research --agent web --target /path/riset --init-memory
+python3 skillctl.py install --profile creative --agent 9router --target /path/konten
+python3 skillctl.py install --profile dev --agent hermes --target /path/proyek --agents-md
 
-# Memasang seluruh 14 modul sekaligus
-python3 skillctl.py install --all --target /path/ke/proyek-anda --agents-md
-```
-
-### 5. Menjalankan Pengujian Otomatis (*Unit Tests*)
-```bash
+# Jalankan seluruh unit test
 python3 -m unittest discover -s tests -v
 ```
 
----
-
-## 🤝 Panduan Kontribusi
-
-Kontribusi dari rekan mahasiswa dan komunitas FOSS sangat terbuka! Silakan baca panduan pengajuan *Issue*, standar pembuatan berkas `SKILL.md` baru, konvensi *Conventional Commits*, dan alur *Pull Request* pada berkas **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
-
----
-
-## 🙏 Upstream Attribution & Credits
-
-Proyek ini merupakan karya turunan, adaptasi, dan lokalisasi ke Bahasa Indonesia serta siklus SDLC Sistem Informasi yang terinspirasi dan menghormati lisensi **MIT** dari repositori *open-source* berikut:
-- [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) — Prinsip *Think Before Coding*, *Simplicity First*, & *Surgical Changes* (MIT License).
-- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) — Prinsip *YAGNI Decision Ladder* & penghematan konteks (MIT License).
+### B. Tanpa Python — Pure Bash Linux (`skillctl.sh`)
+```bash
+chmod +x skillctl.sh
+./skillctl.sh profiles
+./skillctl.sh scan
+./skillctl.sh install --profile creative --agent web --target /tmp/proyek-video --init-memory
+```
 
 ---
 
-## 📜 Lisensi
+## 🙏 Upstream Attribution, Lisensi & Audit Keamanan
 
-Proyek ini didistribusikan secara bebas dan terbuka di bawah lisensi **[MIT License](./LICENSE)**.
+Seluruh modul dalam proyek ini dirilis di bawah **[MIT License](./LICENSE)** setelah melalui verifikasi SPDX dan audit *supply-chain security* yang terdokumentasi di **[UPSTREAM_AUDIT.md](./UPSTREAM_AUDIT.md)**:
+- `DietrichGebert/ponytail` (**MIT**) — inspirasi prinsip *YAGNI Decision Ladder*.
+- `hanfang/claude-memory-skill` (**MIT**) & `thedotmack/claude-mem` (**Apache-2.0**) — inspirasi arsitektur memori Markdown lokal persisten.
+- `mvanhorn/last30days-skill` (**MIT**) — inspirasi pola sintesis tren terkini (diadaptasi versi hemat token).
+- `NVIDIA/SkillSpector` (**Apache-2.0**) — referensi pola deteksi ancaman *prompt injection* & *exfiltration*.
+- Repositori komunitas berlisensi ambigu (`NOASSERTION`) **tidak disalin**; seluruh modul akademik & kreatif ditulis ulang secara orisinal di bawah MIT License.
 
 ---
 
-## 👥 Kredit Tim Pengembang (Kelas SI52 — Mata Kuliah Open Source `MKIPS030524`)
+## 👥 Kredit Tim Pengembang (Kelas SI52 — Open Source `MKIPS030524`)
 
 1. **Hizbullah Abdul Karim** (`2441919003`) — *Project Lead & Core Developer*
 2. **Muhammad Indrawan Ismail** (`2441919026`) — *System Analyst & Repository Administrator*
