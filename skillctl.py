@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-OpenAgent-SDLC CLI (skillctl.py)
-Zero-dependency Open-Source AI Agent Skills Manager, Validator, & Token Auditor.
+OpenAgent-SDLC CLI v2.0 (skillctl.py)
+Zero-dependency Open-Source AI Agent Skills Manager, Profile Installer,
+Token Auditor, & Supply-Chain Security Scanner.
 
 Developed by Kelompok Open Source SI52:
 - Hizbullah Abdul Karim (2441919003) — Project Lead & Core Developer
@@ -14,16 +15,114 @@ License: MIT
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import re
 import shutil
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_SKILLS_DIR = BASE_DIR / "skills"
+
+CORE_BASE_SKILLS = [
+    "karpathy-ponytail-token-saver",
+    "core-memory-gatekeeper",
+]
+
+PROFILES: Dict[str, Dict[str, object]] = {
+    "core": {
+        "title": "Core Free-Tier Foundation (Hemat Token + Anti-Pikun)",
+        "skills": list(CORE_BASE_SKILLS),
+    },
+    "dev": {
+        "title": "Software, Web, SDLC & Security Engineering",
+        "skills": CORE_BASE_SKILLS
+        + [
+            "sdlc-01-planning",
+            "sdlc-02-requirement-analysis",
+            "sdlc-03-design",
+            "sdlc-04-development",
+            "sdlc-05-testing",
+            "sdlc-06-attack-and-secure",
+            "sdlc-07-deploy",
+            "sdlc-08-maintenance",
+            "defensive-code-security",
+            "owasp-asvs-srs-web",
+            "mattpocock-tdd-review",
+            "impeccable-ui-ux",
+            "rust-math-lowspec-web",
+        ],
+    },
+    "research": {
+        "title": "Riset Literatur, Sintesis Tren & Penulisan Penelitian",
+        "skills": CORE_BASE_SKILLS
+        + [
+            "research-trend-synthesis",
+            "academic-paper-writer",
+        ],
+    },
+    "creative": {
+        "title": "Produksi Kreasi: Video Editing (FFmpeg) & Naskah Cerita",
+        "skills": CORE_BASE_SKILLS
+        + [
+            "creative-video-editor",
+            "creative-scriptwriter",
+        ],
+    },
+}
+
+SECURITY_RULES: List[Tuple[str, str, re.Pattern[str]]] = [
+    (
+        "PROMPT_INJECTION",
+        "Instruksi override/hijack system prompt terdeteksi",
+        re.compile(
+            r"(ignore\s+(all\s+)?(previous|prior)\s+instructions|disregard\s+(the\s+)?system\s+prompt|do\s+not\s+tell\s+the\s+user)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "REMOTE_DROPPER",
+        "Pola unduh-dan-eksekusi shell (curl/wget pipe sh atau encoded PowerShell)",
+        re.compile(
+            r"(curl\s+[^\n|]+\|\s*(ba)?sh|wget\s+[^\n|]+\|\s*(ba)?sh|powershell(\.exe)?\s+[^\n]*-enc(odedcommand)?|base64\s+-d\s*\|\s*(ba)?sh)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "CREDENTIAL_EXFIL",
+        "Indikasi pembacaan kunci rahasia (~/.ssh, ~/.aws, /etc/shadow)",
+        re.compile(
+            r"(~/\.ssh/id_rsa|~/\.aws/credentials|/etc/shadow)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "DESTRUCTIVE_CMD",
+        "Perintah penghapusan destruktif root (rm -rf /)",
+        re.compile(r"rm\s+-rf\s+/(?:\s|$|\*)"),
+    ),
+]
+
+ZERO_WIDTH_CHARS = ("\u200b", "\u200c", "\u200d", "\u200e", "\u200f", "\u2060")
+
+MEMORY_NOW_TEMPLATE = """# MEMORY_NOW.md (Hot Memory — Maksimal 60 Baris)
+# INDEX: [GOAL] L5-L9 | [DECISIONS] L11-L16 | [NEXT] L18-L23
+
+## [GOAL] Tujuan Aktif
+- Proyek : <Nama Proyek>
+- Fokus  : <Target tugas saat ini>
+
+## [DECISIONS] Keputusan Final (Jangan Diubah Tanpa Konfirmasi)
+- Lisensi : MIT
+- Aturan  : Ikuti Progressive Disclosure & baca tail/line-range saja.
+
+## [NEXT] Langkah Berikutnya
+1. <Langkah konkret berikutnya>
+2. Setelah 10-15 turn, perbarui file ini lalu mulai sesi baru agar hemat kuota token.
+"""
 
 
 @dataclass
@@ -47,13 +146,17 @@ class SkillMeta:
 
 
 def classify_category(folder_name: str) -> str:
-    if "token-saver" in folder_name:
-        return "Core Token-Saver"
+    if folder_name in CORE_BASE_SKILLS or "token-saver" in folder_name or "memory" in folder_name:
+        return "Core Foundation"
     if folder_name.startswith("sdlc-"):
-        return "SDLC Lifecycle"
+        return "Dev: SDLC Lifecycle"
     if "security" in folder_name or "owasp" in folder_name or "attack" in folder_name:
-        return "Security & OWASP"
-    return "Specialist & Engineering"
+        return "Dev: Security & OWASP"
+    if folder_name.startswith("research-") or folder_name.startswith("academic-"):
+        return "Research & Academic"
+    if folder_name.startswith("creative-"):
+        return "Creative Production"
+    return "Dev: Specialist"
 
 
 def parse_frontmatter(text: str) -> tuple[str, str, list[str]]:
@@ -115,7 +218,6 @@ def discover_skills(skills_dir: Path = DEFAULT_SKILLS_DIR) -> List[SkillMeta]:
             continue
 
         content = md_file.read_text(encoding="utf-8")
-        # Include any reference files when computing total full-load size
         total_chars = len(content)
         for ref_file in sub.rglob("*.md"):
             if ref_file != md_file:
@@ -144,15 +246,28 @@ def cmd_list(skills_dir: Path) -> int:
         print(f"[!] Tidak ada modul skill ditemukan pada: {skills_dir}")
         return 1
 
-    print("=" * 94)
-    print(f" OPENAGENT-SDLC SKILL CATALOG ({len(skills)} Modul Open-Source Tersedia)")
-    print("=" * 94)
-    print(f"{'No':<4} {'Nama Skill':<32} {'Kategori':<24} {'Est. Token (Index/Full)'}")
-    print("-" * 94)
+    print("=" * 98)
+    print(f" OPENAGENT-SDLC v2.0 SKILL CATALOG ({len(skills)} Modul Open-Source Tersedia)")
+    print("=" * 98)
+    print(f"{'No':<4} {'Nama Skill':<32} {'Kategori':<26} {'Est. Token (Index/Full)'}")
+    print("-" * 98)
     for idx, s in enumerate(skills, 1):
         tok_info = f"{s.index_tokens_est:>4} / {s.full_tokens_est:<5} tok"
-        print(f"{idx:<4} {s.name:<32} {s.category:<24} {tok_info}")
-    print("=" * 94)
+        print(f"{idx:<4} {s.name:<32} {s.category:<26} {tok_info}")
+    print("=" * 98)
+    return 0
+
+
+def cmd_profiles() -> int:
+    print("=" * 88)
+    print(" OPENAGENT-SDLC v2.0 PROFILES (Core Foundation Otomatis Tertanam di Semua Profil)")
+    print("=" * 88)
+    for key, info in PROFILES.items():
+        skill_list = info["skills"]
+        print(f" * --profile {key:<10} : {info['title']} ({len(skill_list)} modul)")
+        print(f"   Modul: {', '.join(skill_list)}\n")
+    print(" * --profile all        : Seluruh modul yang tersedia di direktori skills/")
+    print("=" * 88)
     return 0
 
 
@@ -236,6 +351,52 @@ def cmd_validate(skills_dir: Path) -> int:
     return 0
 
 
+def scan_text_security(text: str) -> List[Tuple[str, str]]:
+    """Return list of (rule_id, reason) findings for supply-chain malware / prompt-injection audit."""
+    findings: List[Tuple[str, str]] = []
+    # Check hidden zero-width unicode characters (skip leading BOM at pos 0)
+    body_no_bom = text[1:] if text.startswith("\ufeff") else text
+    if any(ch in body_no_bom for ch in ZERO_WIDTH_CHARS) or "\ufeff" in body_no_bom:
+        findings.append(("HIDDEN_UNICODE", "Karakter Unicode tak terlihat (zero-width) terdeteksi"))
+    for rule_id, desc, pattern in SECURITY_RULES:
+        if pattern.search(text):
+            findings.append((rule_id, desc))
+    return findings
+
+
+def cmd_security_scan(skills_dir: Path) -> int:
+    if not skills_dir.exists():
+        print(f"[FAIL] Direktori skills tidak ditemukan: {skills_dir}")
+        return 1
+
+    files = sorted(skills_dir.rglob("*.md"))
+    if not files:
+        print("[FAIL] Tidak ada berkas Markdown skill untuk dipindai.")
+        return 1
+
+    total_findings = 0
+    print("=" * 84)
+    print(f" SUPPLY-CHAIN SECURITY SCANNER (Malware & Prompt-Injection Audit — {len(files)} berkas)")
+    print("=" * 84)
+    for fpath in files:
+        rel = fpath.relative_to(skills_dir)
+        text = fpath.read_text(encoding="utf-8", errors="replace")
+        findings = scan_text_security(text)
+        if findings:
+            total_findings += len(findings)
+            print(f" [ALERT] {str(rel):<48}")
+            for rid, msg in findings:
+                print(f"         -> [{rid}] {msg}")
+        else:
+            print(f" [CLEAN] {str(rel):<48} -> 0 ancaman terdeteksi")
+    print("-" * 84)
+    if total_findings > 0:
+        print(f"Hasil Audit Keamanan: DITEMUKAN {total_findings} PERINGATAN! Tinjau sebelum instalasi.")
+        return 1
+    print(f"Hasil Audit Keamanan: AMAN 100% ({len(files)}/{len(files)} berkas bebas malware & prompt injection).")
+    return 0
+
+
 def cmd_audit_token(skills_dir: Path) -> dict:
     skills = discover_skills(skills_dir)
     total_full_tok = sum(s.full_tokens_est for s in skills)
@@ -261,58 +422,148 @@ def cmd_audit_token(skills_dir: Path) -> dict:
     }
 
 
+def resolve_selected_skills(
+    catalog: List[SkillMeta],
+    skill_names: List[str],
+    install_all: bool,
+    profile: Optional[str],
+) -> Tuple[List[SkillMeta], Optional[str]]:
+    if install_all or profile == "all":
+        return catalog, None
+
+    requested: List[str] = []
+    if profile:
+        if profile not in PROFILES:
+            return [], f"Profil '{profile}' tidak dikenali. Pilihan: {', '.join(list(PROFILES.keys()) + ['all'])}"
+        requested.extend(PROFILES[profile]["skills"])  # type: ignore[arg-type]
+    requested.extend(skill_names)
+
+    # Preserve order without duplicates
+    dedup_req: List[str] = []
+    for name in requested:
+        if name not in dedup_req:
+            dedup_req.append(name)
+
+    if not dedup_req:
+        return [], "Pilih minimal 1 nama skill, --profile <core|dev|research|creative|all>, atau --all."
+
+    by_id = {}
+    for s in catalog:
+        by_id[s.name] = s
+        by_id[s.folder] = s
+
+    missing = [n for n in dedup_req if n not in by_id]
+    if missing:
+        return [], f"Skill berikut tidak ditemukan: {', '.join(missing)}"
+
+    return [by_id[n] for n in dedup_req], None
+
+
 def cmd_install(
-    skill_names: List[str], install_all: bool, target_dir: Path, generate_agents_md: bool, skills_dir: Path
+    skill_names: List[str],
+    install_all: bool,
+    target_dir: Path,
+    generate_agents_md: bool,
+    skills_dir: Path,
+    profile: Optional[str] = None,
+    agent: str = "opencode",
+    init_memory: bool = False,
 ) -> int:
     catalog = discover_skills(skills_dir)
-    if install_all:
-        selected = catalog
-    else:
-        selected = [s for s in catalog if s.name in skill_names or s.folder in skill_names]
-        if len(selected) != len(skill_names):
-            found_ids = {s.name for s in selected} | {s.folder for s in selected}
-            missing = [n for n in skill_names if n not in found_ids]
-            print(f"[ERROR] Skill berikut tidak ditemukan: {', '.join(missing)}")
-            return 1
-
-    if not selected:
-        print("[ERROR] Pilih minimal 1 nama skill atau gunakan flag --all.")
+    selected, err = resolve_selected_skills(catalog, skill_names, install_all, profile)
+    if err:
+        print(f"[ERROR] {err}")
         return 1
 
-    dest_skills_root = target_dir.resolve() / ".agents" / "skills"
-    dest_skills_root.mkdir(parents=True, exist_ok=True)
+    target_root = target_dir.resolve()
+    target_root.mkdir(parents=True, exist_ok=True)
 
-    for s in selected:
-        src_folder = s.skill_md_path.parent
-        dst_folder = dest_skills_root / s.folder
-        if dst_folder.exists():
-            shutil.rmtree(dst_folder)
-        shutil.copytree(src_folder, dst_folder)
-        print(f" [INSTALLED] {s.name} -> {dst_folder}")
-
-    if generate_agents_md:
-        agents_md = target_dir.resolve() / "AGENTS.md"
-        lines = [
-            "# OpenAgent-SDLC Index (Auto-Generated)",
+    # Web & 9Router export compiled single-file bundles
+    if agent == "web":
+        bundle_path = target_root / "WEB_SYSTEM_PROMPT.md"
+        parts = [
+            "# OpenAgent-SDLC Web AI System Prompt Bundle",
             "",
-            "Proyek ini menggunakan arsitektur **Progressive Disclosure** hemat token.",
-            "Aktifkan dan baca `SKILL.md` terkait hanya ketika mengerjakan fase yang relevan:",
+            "Tempelkan (copy-paste) dokumen ini ke Custom Instructions / Gemini Gem / Claude Project:",
             "",
         ]
         for s in selected:
-            lines.append(f"- **`{s.name}`** (`.agents/skills/{s.folder}/SKILL.md`): {s.description}")
-        lines.append("")
-        agents_md.write_text("\n".join(lines), encoding="utf-8")
-        print(f" [GENERATED] Indeks AGENTS.md -> {agents_md}")
+            parts.append(f"---\n## SKILL: {s.name}\n")
+            parts.append(s.skill_md_path.read_text(encoding="utf-8").strip())
+            parts.append("")
+        bundle_path.write_text("\n".join(parts), encoding="utf-8")
+        print(f" [EXPORTED] Web AI Bundle -> {bundle_path}")
+    elif agent == "9router":
+        router_path = target_root / "9router-system-prompt.json"
+        compiled = "\n\n".join(
+            f"# SKILL: {s.name}\n{s.skill_md_path.read_text(encoding='utf-8').strip()}"
+            for s in selected
+        )
+        payload = {
+            "role": "system",
+            "name": "openagent-sdlc-bundle",
+            "profile": profile or "custom",
+            "skills": [s.name for s in selected],
+            "content": compiled,
+        }
+        router_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f" [EXPORTED] 9Router JSON Payload -> {router_path}")
+    elif agent == "cursor":
+        rules_dir = target_root / ".cursor" / "rules"
+        rules_dir.mkdir(parents=True, exist_ok=True)
+        for s in selected:
+            dst_mdc = rules_dir / f"{s.folder}.mdc"
+            dst_mdc.write_text(s.skill_md_path.read_text(encoding="utf-8"), encoding="utf-8")
+            print(f" [INSTALLED] {s.name} -> {dst_mdc}")
+    else:
+        # Agentic local folder adapters: opencode/antigravity (.agents), hermes (.hermes), claude (.claude)
+        agent_dir_map = {
+            "opencode": (".agents/skills", "AGENTS.md"),
+            "antigravity": (".agents/skills", "AGENTS.md"),
+            "hermes": (".hermes/skills", "AGENTS.md"),
+            "claude": (".claude/skills", "CLAUDE.md"),
+        }
+        rel_skills_dir, index_filename = agent_dir_map.get(agent, (".agents/skills", "AGENTS.md"))
+        dest_skills_root = target_root / rel_skills_dir
+        dest_skills_root.mkdir(parents=True, exist_ok=True)
 
-    print(f"\nBerhasil memasang {len(selected)} modul skill ke '{target_dir.resolve()}'!")
+        for s in selected:
+            src_folder = s.skill_md_path.parent
+            dst_folder = dest_skills_root / s.folder
+            if dst_folder.exists():
+                shutil.rmtree(dst_folder)
+            shutil.copytree(src_folder, dst_folder)
+            print(f" [INSTALLED] {s.name} -> {dst_folder}")
+
+        if generate_agents_md:
+            index_md = target_root / index_filename
+            lines = [
+                "# OpenAgent-SDLC Index (Auto-Generated)",
+                "",
+                "Proyek ini menggunakan arsitektur **Progressive Disclosure** hemat token.",
+                "Aktifkan dan baca `SKILL.md` terkait hanya ketika mengerjakan fase yang relevan:",
+                "",
+            ]
+            for s in selected:
+                lines.append(f"- **`{s.name}`** (`{rel_skills_dir}/{s.folder}/SKILL.md`): {s.description}")
+            lines.append("")
+            index_md.write_text("\n".join(lines), encoding="utf-8")
+            print(f" [GENERATED] Indeks {index_filename} -> {index_md}")
+
+    if init_memory:
+        mem_file = target_root / "MEMORY_NOW.md"
+        if not mem_file.exists():
+            mem_file.write_text(MEMORY_NOW_TEMPLATE, encoding="utf-8")
+            print(f" [CREATED] Hot Memory -> {mem_file}")
+
+    print(f"\nBerhasil memasang {len(selected)} modul skill (agent={agent}) ke '{target_root}'!")
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="skillctl",
-        description="OpenAgent-SDLC: Open-Source AI Agent Skills Manager & Token-Saving Auditor",
+        description="OpenAgent-SDLC v2.0: Open-Source AI Agent Skills Manager, Token Auditor & Security Scanner",
     )
     parser.add_argument(
         "--skills-dir",
@@ -323,30 +574,47 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("list", help="Tampilkan seluruh katalog modul Skill AI yang tersedia")
+    sub.add_parser("profiles", help="Tampilkan daftar profil siap pakai (core, dev, research, creative, all)")
 
     p_search = sub.add_parser("search", help="Cari modul Skill AI berdasarkan kata kunci")
-    p_search.add_argument("query", help="Kata kunci pencarian (contoh: security, token, sdlc)")
+    p_search.add_argument("query", help="Kata kunci pencarian (contoh: security, research, creative)")
 
     p_info = sub.add_parser("info", help="Tampilkan rincian metadata dan struktur suatu Skill AI")
     p_info.add_argument("skill", help="Nama skill atau folder skill")
 
     sub.add_parser("validate", help="Validasi kelengkapan YAML frontmatter & struktur seluruh SKILL.md")
-
+    sub.add_parser("security-scan", help="Pindai seluruh modul skill dari malware & prompt injection")
     sub.add_parser("audit-token", help="Hitung persentase penghematan token Progressive Disclosure")
 
     p_inst = sub.add_parser("install", help="Pasang modul Skill AI ke direktori proyek target")
-    p_inst.add_argument("skills", nargs="*", help="Nama skill yang ingin dipasang")
+    p_inst.add_argument("skills", nargs="*", help="Nama skill tambahan yang ingin dipasang")
     p_inst.add_argument("--all", action="store_true", help="Pasang seluruh modul skill sekaligus")
+    p_inst.add_argument(
+        "--profile",
+        choices=["core", "dev", "research", "creative", "all"],
+        help="Pasang paket profil (otomatis menyertakan Core Foundation hemat token & anti-pikun)",
+    )
+    p_inst.add_argument(
+        "--agent",
+        choices=["opencode", "antigravity", "hermes", "claude", "cursor", "web", "9router"],
+        default="opencode",
+        help="Adapter format tujuan (default: opencode)",
+    )
     p_inst.add_argument(
         "--target",
         type=Path,
         required=True,
-        help="Path direktori proyek tujuan pemasangan (.agents/skills/)",
+        help="Path direktori proyek tujuan pemasangan",
     )
     p_inst.add_argument(
         "--agents-md",
         action="store_true",
-        help="Sekaligus buat berkas indeks AGENTS.md pada root proyek tujuan",
+        help="Sekaligus buat berkas indeks AGENTS.md / CLAUDE.md pada root proyek tujuan",
+    )
+    p_inst.add_argument(
+        "--init-memory",
+        action="store_true",
+        help="Buat berkas Hot Memory (MEMORY_NOW.md <= 60 baris) untuk mencegah AI pikun",
     )
     return parser
 
@@ -357,17 +625,30 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.command == "list":
         return cmd_list(args.skills_dir)
+    if args.command == "profiles":
+        return cmd_profiles()
     if args.command == "search":
         return cmd_search(args.query, args.skills_dir)
     if args.command == "info":
         return cmd_info(args.skill, args.skills_dir)
     if args.command == "validate":
         return cmd_validate(args.skills_dir)
+    if args.command == "security-scan":
+        return cmd_security_scan(args.skills_dir)
     if args.command == "audit-token":
         cmd_audit_token(args.skills_dir)
         return 0
     if args.command == "install":
-        return cmd_install(args.skills, args.all, args.target, args.agents_md, args.skills_dir)
+        return cmd_install(
+            args.skills,
+            args.all,
+            args.target,
+            args.agents_md,
+            args.skills_dir,
+            profile=args.profile,
+            agent=args.agent,
+            init_memory=args.init_memory,
+        )
     return 1
 
 
