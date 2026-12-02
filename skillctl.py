@@ -560,6 +560,63 @@ def cmd_install(
     return 0
 
 
+def cmd_interactive_wizard(skills_dir: Path) -> int:
+    """Interactive terminal menu: auto-targets current working directory (pwd)."""
+    cwd = Path.cwd()
+    print("=" * 72)
+    print(" OPENAGENT-SDLC v2.0 — INTERACTIVE SKILL INSTALLER")
+    print("=" * 72)
+    print(f" Lokasi Folder Proyek Target : {cwd}")
+    print(" (Core Hemat Token & Anti-Pikun otomatis disertakan di semua pilihan)\n")
+    print(" Pilih Kategori Skill yang Dibutuhkan:")
+    print("   [1] Core Only      — Hemat token & anti-pikun (AI gratis)")
+    print("   [2] Dev / Software — Web, 8 Fase SDLC, OWASP Security, TDD, UI/UX")
+    print("   [3] Research       — Riset Tren & Penulisan Penelitian (IMRaD)")
+    print("   [4] Creative       — Video Editing (FFmpeg) & Naskah Cerita")
+    print("   [5] All Skills     — Pasang seluruh 19 modul sekaligus")
+
+    p_map = {"1": "core", "2": "dev", "3": "research", "4": "creative", "5": "all"}
+    p_choice = input("\n Masukkan pilihan skill [1-5] (default 2): ").strip() or "2"
+    profile = p_map.get(p_choice)
+    if not profile:
+        print("[ERROR] Pilihan tidak valid.")
+        return 1
+
+    print("\n Pilih Platform AI yang Kamu Gunakan:")
+    print("   [1] OpenCode / Antigravity / Universal (.agents/skills + AGENTS.md)")
+    print("   [2] Hermes Agent (.hermes/skills + AGENTS.md)")
+    print("   [3] Claude Code (.claude/skills + CLAUDE.md)")
+    print("   [4] Cursor (.cursor/rules)")
+    print("   [5] Web AI — ChatGPT / Claude / Gemini Web (WEB_SYSTEM_PROMPT.md)")
+    print("   [6] 9Router / API Proxy (9router-system-prompt.json)")
+
+    a_map = {
+        "1": "opencode",
+        "2": "hermes",
+        "3": "claude",
+        "4": "cursor",
+        "5": "web",
+        "6": "9router",
+    }
+    a_choice = input("\n Masukkan pilihan AI [1-6] (default 1): ").strip() or "1"
+    agent = a_map.get(a_choice)
+    if not agent:
+        print("[ERROR] Pilihan platform AI tidak valid.")
+        return 1
+
+    print("")
+    return cmd_install(
+        skill_names=[],
+        install_all=(profile == "all"),
+        target_dir=cwd,
+        generate_agents_md=True,
+        skills_dir=skills_dir,
+        profile=profile,
+        agent=agent,
+        init_memory=True,
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="skillctl",
@@ -571,8 +628,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_SKILLS_DIR,
         help="Lokasi direktori sumber katalog skills (default: ./skills)",
     )
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command", required=False)
 
+    sub.add_parser("init", help="Jalankan menu interaktif langsung di folder proyek saat ini (default)")
     sub.add_parser("list", help="Tampilkan seluruh katalog modul Skill AI yang tersedia")
     sub.add_parser("profiles", help="Tampilkan daftar profil siap pakai (core, dev, research, creative, all)")
 
@@ -623,6 +681,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.command is None or args.command == "init":
+        return cmd_interactive_wizard(args.skills_dir)
     if args.command == "list":
         return cmd_list(args.skills_dir)
     if args.command == "profiles":

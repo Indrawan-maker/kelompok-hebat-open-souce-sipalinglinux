@@ -158,7 +158,62 @@ MEM
   echo "Selesai memasang profil '${profile}' (agent=${agent}) ke '${target}'!"
 }
 
+cmd_interactive() {
+  local cwd
+  cwd="$(pwd)"
+  echo "=================================================================="
+  echo " OPENAGENT-SDLC v2.0 — INTERACTIVE SKILL INSTALLER (Pure Bash)"
+  echo "=================================================================="
+  echo " Lokasi Folder Proyek Target : ${cwd}"
+  echo " (Core Hemat Token & Anti-Pikun otomatis disertakan)"
+  echo ""
+  echo " Pilih Kategori Skill yang Dibutuhkan:"
+  echo "   [1] Core Only      — Hemat token & anti-pikun (AI gratis)"
+  echo "   [2] Dev / Software — Web, 8 Fase SDLC, OWASP Security, TDD, UI/UX"
+  echo "   [3] Research       — Riset Tren & Penulisan Penelitian (IMRaD)"
+  echo "   [4] Creative       — Video Editing (FFmpeg) & Naskah Cerita"
+  echo "   [5] All Skills     — Pasang seluruh 19 modul sekaligus"
+  printf "\n Masukkan pilihan skill [1-5] (default 2): "
+  read -r p_choice
+  p_choice="${p_choice:-2}"
+
+  local profile="dev"
+  case "${p_choice}" in
+    1) profile="core" ;;
+    2) profile="dev" ;;
+    3) profile="research" ;;
+    4) profile="creative" ;;
+    5) profile="all" ;;
+    *) echo "[ERROR] Pilihan tidak valid."; exit 1 ;;
+  esac
+
+  echo ""
+  echo " Pilih Platform AI yang Kamu Gunakan:"
+  echo "   [1] OpenCode / Antigravity / Universal (.agents/skills + AGENTS.md)"
+  echo "   [2] Hermes Agent (.hermes/skills + AGENTS.md)"
+  echo "   [3] Claude Code (.claude/skills + CLAUDE.md)"
+  echo "   [4] Cursor (.cursor/rules)"
+  echo "   [5] Web AI — ChatGPT / Claude / Gemini Web (WEB_SYSTEM_PROMPT.md)"
+  printf "\n Masukkan pilihan AI [1-5] (default 1): "
+  read -r a_choice
+  a_choice="${a_choice:-1}"
+
+  local agent="opencode"
+  case "${a_choice}" in
+    1) agent="opencode" ;;
+    2) agent="hermes" ;;
+    3) agent="claude" ;;
+    4) agent="cursor" ;;
+    5) agent="web" ;;
+    *) echo "[ERROR] Pilihan platform AI tidak valid."; exit 1 ;;
+  esac
+
+  echo ""
+  cmd_install --profile "${profile}" --agent "${agent}" --target "${cwd}" --init-memory
+}
+
 case "${1:-}" in
+  ""|init) cmd_interactive ;;
   list) cmd_list ;;
   profiles) cmd_profiles ;;
   scan) cmd_scan ;;
