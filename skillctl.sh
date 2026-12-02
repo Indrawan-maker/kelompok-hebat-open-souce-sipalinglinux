@@ -175,6 +175,7 @@ cmd_interactive() {
   echo "   [5] All Skills     — Pasang seluruh 19 modul sekaligus"
   printf "\n Masukkan pilihan skill [1-5] (default 2): "
   read -r p_choice
+  p_choice="${p_choice//$'\r'/}"
   p_choice="${p_choice:-2}"
 
   local profile="dev"
@@ -196,6 +197,7 @@ cmd_interactive() {
   echo "   [5] Web AI — ChatGPT / Claude / Gemini Web (WEB_SYSTEM_PROMPT.md)"
   printf "\n Masukkan pilihan AI [1-5] (default 1): "
   read -r a_choice
+  a_choice="${a_choice//$'\r'/}"
   a_choice="${a_choice:-1}"
 
   local agent="opencode"
