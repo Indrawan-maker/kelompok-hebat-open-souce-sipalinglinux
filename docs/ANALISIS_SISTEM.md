@@ -417,3 +417,124 @@ Setelah Skills dipasang, adapter menyiapkan konfigurasi yang sesuai dengan lingk
 Selanjutnya, agen membaca instruksi yang tersedia dan memilih modul sesuai kebutuhan.
 
 Dengan pendekatan tersebut, isi utama Skills dapat digunakan kembali, sedangkan penyesuaian integrasi dikelola melalui adapter.
+
+---
+
+# 4. SKENARIO PENGUJIAN SISTEM
+
+Pengujian dilakukan untuk memastikan setiap fungsi sistem berjalan sesuai kebutuhan. Skenario berikut merupakan rancangan pengujian yang perlu dijalankan dan diverifikasi terhadap implementasi aktual.
+
+## 4.1 Pengujian Fungsional
+
+| ID | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|---|
+| TC-01 | Daftar Skills | Menampilkan daftar Skills | Daftar Skills ditampilkan |
+| TC-02 | Pencarian | Mencari Skill berdasarkan nama | Hasil pencarian sesuai |
+| TC-03 | Instalasi | Memasang Skill yang tersedia | Skill terpasang sesuai instruksi |
+| TC-04 | Validasi | Memasang Skill yang tidak tersedia | Sistem memberikan pesan kesalahan |
+| TC-05 | Profile | Membuat Profile baru | Profile berhasil dibuat |
+| TC-06 | Profile | Mengganti Profile aktif | Profile aktif berubah |
+| TC-07 | Adapter | Memilih konfigurasi adapter | Konfigurasi sesuai platform |
+| TC-08 | Security | Memindai file Skill | Hasil pemindaian ditampilkan |
+| TC-09 | CLI | Menjalankan perintah bantuan | Daftar perintah ditampilkan |
+| TC-10 | Dokumentasi | Membaca dokumentasi Skill | Informasi dapat diakses |
+
+## 4.2 Pengujian Non-Fungsional
+
+| ID | Aspek | Skenario | Kriteria Keberhasilan |
+|---|---|---|---|
+| NTC-01 | Performance | Menjalankan perintah CLI | Respons dalam waktu wajar |
+| NTC-02 | Usability | Pengguna baru menjalankan CLI | Instruksi mudah dipahami |
+| NTC-03 | Reliability | Menjalankan perintah berulang | Tidak terjadi kegagalan yang tidak terduga |
+| NTC-04 | Compatibility | Menjalankan sistem pada lingkungan yang didukung | Sistem berjalan sesuai dukungan |
+| NTC-05 | Security | Memindai file mencurigakan | Temuan keamanan dilaporkan |
+| NTC-06 | Maintainability | Menambahkan Skill baru | Struktur memungkinkan penambahan |
+| NTC-07 | Portability | Menggunakan adapter berbeda | Konfigurasi dapat disesuaikan |
+| NTC-08 | Documentation | Mengikuti panduan instalasi | Langkah dapat dipahami |
+
+## 4.3 Pengujian Keamanan
+
+Pengujian keamanan difokuskan pada pemeriksaan file Skill dan konfigurasi sistem. Beberapa aspek yang perlu diperiksa meliputi:
+
+1. Pemeriksaan pola kode yang berpotensi berbahaya.
+2. Pemeriksaan penggunaan perintah sistem.
+3. Pemeriksaan akses terhadap file dan direktori.
+4. Pemeriksaan konfigurasi yang berisiko.
+5. Pemeriksaan agar informasi sensitif tidak ikut tersebar.
+
+Hasil pengujian keamanan harus dicatat berdasarkan hasil pemindaian aktual. Keberadaan fitur pemindai tidak otomatis menjamin seluruh ancaman dapat dideteksi.
+
+---
+
+# 5. EVALUASI KUALITAS DAN REKOMENDASI PERBAIKAN
+
+## 5.1 Evaluasi Kualitas Sistem
+
+Evaluasi dilakukan berdasarkan beberapa karakteristik kualitas perangkat lunak:
+
+| Aspek | Fokus Evaluasi |
+|---|---|
+| Functional Suitability | Kesesuaian fungsi dengan kebutuhan pengguna |
+| Performance Efficiency | Efisiensi penggunaan waktu dan sumber daya |
+| Compatibility | Kemampuan menyesuaikan konfigurasi berbagai platform |
+| Usability | Kemudahan penggunaan perintah dan dokumentasi |
+| Reliability | Konsistensi sistem ketika digunakan |
+| Security | Kemampuan mengidentifikasi potensi risiko |
+| Maintainability | Kemudahan pengembangan dan pemeliharaan |
+| Portability | Kemudahan penggunaan pada lingkungan berbeda |
+
+Evaluasi ini merupakan kerangka penilaian. Nilai akhir setiap aspek perlu ditentukan setelah pengujian langsung dilakukan.
+
+## 5.2 Rekomendasi Pengembangan
+
+Beberapa rekomendasi untuk pengembangan sistem selanjutnya adalah:
+
+1. **Peningkatan Dokumentasi:** Menyediakan dokumentasi yang lebih lengkap untuk setiap modul dan perintah CLI.
+2. **Pengujian Otomatis:** Menambahkan unit test dan integration test agar perubahan kode dapat diperiksa secara konsisten.
+3. **Peningkatan Keamanan:** Memperluas pemeriksaan keamanan terhadap file Skill dan konfigurasi.
+4. **Peningkatan Kompatibilitas:** Menguji adapter pada berbagai platform Agent yang didukung.
+5. **Pengelolaan Profile:** Memastikan proses pembuatan, pemilihan, dan pergantian Profile berjalan konsisten.
+6. **Optimasi Token:** Mengevaluasi efektivitas Progressive Disclosure melalui pengukuran penggunaan token.
+7. **Pemeliharaan Modul:** Menjaga konsistensi struktur dan dokumentasi seluruh modul Skills.
+
+## 5.3 Catatan Code Review
+
+Hal-hal yang perlu diperhatikan dalam pemeriksaan kode sumber:
+
+- Konsistensi struktur direktori dan penamaan file.
+- Validasi input pada perintah CLI.
+- Penanganan kesalahan ketika file atau konfigurasi tidak ditemukan.
+- Keamanan proses pembacaan dan penulisan file.
+- Konsistensi format metadata pada setiap Skill.
+- Kejelasan pesan kesalahan bagi pengguna.
+- Kesesuaian dokumentasi dengan implementasi aktual.
+
+Catatan tersebut merupakan aspek pemeriksaan teknis dan perlu diverifikasi melalui peninjauan kode sumber.
+
+## 5.4 Rencana Pengembangan Selanjutnya
+
+| Prioritas | Rencana |
+|---|---|
+| Tinggi | Melengkapi dokumentasi seluruh modul |
+| Tinggi | Menambahkan dan menjalankan pengujian otomatis |
+| Menengah | Meningkatkan pemeriksaan keamanan |
+| Menengah | Memperluas kompatibilitas adapter |
+| Menengah | Mengoptimalkan pengelolaan Profile |
+| Rendah | Menyempurnakan dokumentasi penggunaan |
+
+---
+
+# 6. KESIMPULAN
+
+OpenAgent-SDLC merupakan sistem yang berfokus pada pengelolaan Agent Skills untuk mendukung proses pengembangan perangkat lunak. Sistem ini menggabungkan pengelolaan modul Skills, penggunaan perintah CLI, pengaturan Profile, dukungan adapter, serta pendekatan Progressive Disclosure.
+
+Analisis sistem ini menjelaskan kebutuhan fungsional dan non-fungsional, rancangan arsitektur, alur operasional, skenario pengujian, serta rekomendasi pengembangan. Dokumentasi ini diharapkan dapat membantu pengembang memahami struktur sistem dan menjadi dasar dalam proses pemeliharaan maupun pengembangan berikutnya.
+
+---
+
+## Identitas Penyusun
+
+- **Nama:** Muhammad Indrawan Ismail
+- **NIM:** 2441919026
+- **Peran:** System Analyst & Repository Administrator
+- **Dokumen:** ANALISIS_SISTEM.md
